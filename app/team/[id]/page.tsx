@@ -1,4 +1,5 @@
 import { WIKIDATA } from "@/data/media-features"
+import { profileUrls } from "@/lib/social-url"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import SeoSchema from "@/components/seo-schema"
@@ -102,9 +103,8 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
     notFound()
   }
 
-  const sameAs = member.socials
-    ? Object.values(member.socials).filter(Boolean)
-    : []
+  // Only real profile links: Search Console flags emails, handles and "N/A" as invalid URLs.
+  const sameAs = profileUrls(member.socials)
   // The founder has a Wikidata item; linking it helps search engines connect this profile.
   if (/^adil mukhi$/i.test(member.name.trim())) sameAs.unshift(WIKIDATA.founder)
   const memberUrl = `${baseUrl}/team/${member.slug || member.id}`
