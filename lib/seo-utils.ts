@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { ALL_TIME, IMPACT_REPORT_2025, IMPACT_REPORT_2026, LEGAL_STATUS, ORG_ONE_LINER, YEAR_2026 } from "@/lib/impact-stats"
+import { ALL_TIME, HEALTHCARE_DEFINITION, IMPACT_REPORT_2025, IMPACT_REPORT_2026, LEGAL_STATUS, ORG_ONE_LINER, TAGLINE, YEAR_2026 } from "@/lib/impact-stats"
 import { WIKIDATA } from "@/data/media-features"
 
 export interface SEOConfig {
@@ -97,7 +97,13 @@ export function generateOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    // A stable id lets every article, page and the WebSite block point at this one entity.
+    "@id": "https://www.drinterested.org#organization",
     name: "Dr. Interested",
+    publishingPrinciples: "https://www.drinterested.org/editorial-standards",
+    ethicsPolicy: "https://www.drinterested.org/editorial-standards",
+    correctionsPolicy: "https://www.drinterested.org/editorial-standards#corrections",
+    disambiguatingDescription: HEALTHCARE_DEFINITION,
     alternateName: ["Dr Interested", "Doctor Interested", "Dr. Int"],
     description: `${ORG_ONE_LINER} Across 2025 and 2026 we have impacted ${ALL_TIME.youthImpacted} youth in ${ALL_TIME.countries} countries and territories, with ${ALL_TIME.members} members and ${ALL_TIME.executives} executives. ${LEGAL_STATUS.short}`,
     url: "https://www.drinterested.org",
@@ -211,9 +217,9 @@ export function generateOrganizationSchema() {
     ],
     address: {
       "@type": "PostalAddress",
-      addressCountry: "Global",
+      addressCountry: "CA",
     },
-    slogan: "A year of youth led change and impact",
+    slogan: TAGLINE,
     // Volunteer executives (no paid staff).
     numberOfEmployees: {
       "@type": "QuantitativeValue",
@@ -246,6 +252,21 @@ export function generateOrganizationSchema() {
       "@type": "EducationalAudience",
       educationalRole: "Youth aged 13 to 24",
     },
+  }
+}
+
+/** The site itself, tied to the Organization by @id. Helps search and AI engines name the site. */
+export function generateWebsiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://www.drinterested.org#website",
+    url: "https://www.drinterested.org",
+    name: "Dr. Interested",
+    alternateName: ["Dr Interested", "drinterested.org"],
+    description: `${TAGLINE} in healthcare. ${ORG_ONE_LINER}`,
+    inLanguage: "en",
+    publisher: { "@id": "https://www.drinterested.org#organization" },
   }
 }
 
