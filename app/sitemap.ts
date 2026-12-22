@@ -8,6 +8,10 @@ import { POLICY_SUBMISSIONS } from "@/data/policy-submissions"
 import { getEpisodesByCategory } from "@/lib/episodes"
 import { IMPACT_REPORT_2025, IMPACT_REPORT_2026 } from "@/lib/impact-stats"
 import { RECAPS } from "@/data/recaps"
+import { absoluteImage, liveArticles, publishedAt } from "@/lib/articles"
+
+// Rebuilt at most hourly, so a scheduled article joins the sitemap on its publish date.
+export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.drinterested.org"
@@ -199,6 +203,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     // /volunteer-agreement intentionally omitted — portal-only, noindexed.
     {
+      url: `${baseUrl}/editorial-standards`,
+      lastModified: currentDate,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
       url: `${baseUrl}/terms`,
       lastModified: currentDate,
       changeFrequency: "yearly",
@@ -217,6 +227,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly" as const,
     priority: 0.65,
     images: topic.image ? [`${baseUrl}${topic.image}`] : undefined,
+  }))
+
+  const guidePages: MetadataRoute.Sitemap = liveArticles().map((a) => ({
+    url: `${baseUrl}/publications/${a.slug}`,
+    lastModified: publishedAt(a),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+    images: [absoluteImage(a.cover.src)],
   }))
 
   const blogPostPages: MetadataRoute.Sitemap = (blogs || []).map((post) => {
@@ -371,6 +389,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...publicationsCategoryPages,
     ...watchPages,
     ...blogTopicPages,
+    ...guidePages,
     ...blogPostPages,
     ...teamPages,
   ]

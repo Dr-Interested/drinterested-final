@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase-client"
 import { resolvePublicationAuthor } from "@/lib/author-backfill"
 import { POLICY_SUBMISSIONS } from "@/data/policy-submissions"
+import { EDITORIAL_AUTHOR, displayDate, liveArticles, publishedAt, readingTime } from "@/lib/articles"
 
 export type Publication = {
   slug: string
@@ -14,6 +15,8 @@ export type Publication = {
   contentType: string
   policyType?: string | null
   date: string
+  /** ISO timestamp, used to sort CMS posts and code based articles together. */
+  isoDate?: string
   author: {
     name: string
     image: string
@@ -72,6 +75,7 @@ export async function getAllPublications(): Promise<{
       featured: contentData.featured,
       contentType: contentData.content_type || "blog",
       policyType: contentData.policy_type || null,
+      isoDate: contentData.created_at,
       date: new Date(contentData.created_at).toLocaleDateString("en-US", {
         year: "numeric",
         month: "long",
@@ -127,5 +131,22 @@ export async function getAllPublications(): Promise<{
     },
   }))
 
-  return { policyWork: [...curatedPolicyWork, ...policyWork], opEds, blogs }
+  // Code based how to guides, only once their publish date has arrived.
+  const guides: Publication[] = liveArticles().map((a) => ({
+    slug: a.slug,
+    title: a.title,
+    excerpt: a.description,
+    content: a.body,
+    coverImage: a.cover.src,
+    topic: a.topic,
+    readingTime: readingTime(a),
+    contentType: "blog",
+    policyType: null,
+    isoDate: publishedAt(a).toISOString(),
+    date: displayDate(a),
+    author: { name: EDITORIAL_AUTHOR.name, image: EDITORIAL_AUTHOR.image, bio: EDITORIAL_AUTHOR.bio, linkedIn: "", twitter: "", instagram: "" },
+  }))
+  const allBlogs = [...guides, ...blogs].sort((x, y) => (y.isoDate ?? "").localeCompare(x.isoDate ?? ""))
+
+  return { policyWork: [...curatedPolicyWork, ...policyWork], opEds, blogs: allBlogs }
 }

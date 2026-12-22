@@ -27,7 +27,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: [
           "Googlebot",
+          "Googlebot-News",
+          "Googlebot-Image",
           "Bingbot",
+          "Applebot",
           "DuckDuckBot",
           "Yandex",
           "Slurp", // Yahoo
@@ -51,6 +54,14 @@ export default function robots(): MetadataRoute.Robots {
           "ImagesiftBot",
           "meta-externalagent",
           "meta-externalfetcher",
+          // Gemini and AI Overviews grounding, Apple Intelligence, Copilot and other assistants
+          "Google-Extended",
+          "Applebot-Extended",
+          "Amazonbot",
+          "CCBot",
+          "cohere-ai",
+          "YouBot",
+          "MistralAI-User",
         ],
         allow: "/",
         disallow: API_PATHS,
@@ -159,6 +170,7 @@ export default function robots(): MetadataRoute.Robots {
     ],
     sitemap: [
       "https://www.drinterested.org/sitemap.xml",
+      "https://www.drinterested.org/news-sitemap.xml",
       "https://www.drinterested.org/rss.xml",
       "https://chess.drinterested.org/sitemap.xml",
     ],

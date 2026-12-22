@@ -11,9 +11,35 @@ import PageBreadcrumb from "@/components/page-breadcrumb"
 import SafeImage from "@/components/safe-image"
 import { resolvePublicationAuthor } from "@/lib/author-backfill"
 import { normalizeMarkdown } from "@/lib/markdown-utils"
+import { notFound } from "next/navigation"
+import ArticleView from "@/components/publications/article-view"
+import GoogleNewsRrm, { RRM_PRODUCT_ID } from "@/components/google-news-rrm"
+import { EDITORIAL_AUTHOR, absoluteImage, getLiveArticle, isScheduledSlug, publishedAt } from "@/lib/articles"
+
+// Re-render at most every 5 minutes, so a scheduled article appears soon after 9:00 ET on its date.
+export const revalidate = 300
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
+  const article = getLiveArticle(slug)
+  if (article) {
+    const iso = publishedAt(article).toISOString()
+    return generateSeoMetadata({
+      title: article.title,
+      description: article.description,
+      keywords: [...article.keywords, article.topic, "Dr. Interested", "how to"],
+      url: `https://www.drinterested.org/publications/${article.slug}`,
+      image: absoluteImage(article.cover.src),
+      type: "article",
+      publishedTime: iso,
+      modifiedTime: iso,
+      author: EDITORIAL_AUTHOR.name,
+      section: article.topic,
+      newsKeywords: [article.topic, ...article.keywords.slice(0, 4)],
+    })
+  }
+  if (isScheduledSlug(slug)) return { title: "Publication Not Found", robots: { index: false } }
+
   const { data: publication } = await supabase
     .from("blogs")
     .select("*")
@@ -61,6 +87,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function PublicationPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  const article = getLiveArticle(slug)
+  if (article) return <ArticleView article={article} />
+  // A scheduled article's URL stays a 404 until its publish date.
+  if (isScheduledSlug(slug)) notFound()
   const { data: publication } = await supabase
     .from("blogs")
     .select(
@@ -126,6 +156,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
     articleSection: publication.topic,
     url: postUrl,
     isAccessibleForFree: true,
+    isPartOf: { "@type": ["CreativeWork", "Product"], name: "Dr. Interested", productID: RRM_PRODUCT_ID },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": postUrl,
@@ -158,6 +189,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
     <div>
       <ScrollToTop />
       <SeoSchema id="article-schema" schema={publicationSchema} />
+      <GoogleNewsRrm />
 
       {/* Article Header */}
       <section className="bg-[#f5f1eb] py-10 md:py-16">

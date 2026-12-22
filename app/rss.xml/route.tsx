@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase-client"
 import { POLICY_SUBMISSIONS } from "@/data/policy-submissions"
 import { getEpisodesByCategory } from "@/lib/episodes"
+import { EDITORIAL_AUTHOR, absoluteImage, articleUrl, liveArticles, plainText, publishedAt } from "@/lib/articles"
 
 // Helper function to escape XML special characters
 function escapeXml(unsafe: string): string {
@@ -284,6 +285,30 @@ export async function GET() {
 
   // Fetch members
   const { data: allMembers } = await supabase.from('members').select('*').eq('approved', true)
+
+  // Code based how to guides, once live, with their full text for feed readers and News.
+  liveArticles().forEach((a) => {
+    const link = articleUrl(a)
+    const img = absoluteImage(a.cover.src)
+    const paragraphs = plainText(a.body)
+      .split(/\n\n+/)
+      .map((p) => `<p>${escapeXml(p.replace(/\n/g, " "))}</p>`)
+      .join("")
+    items.push(`
+    <item>
+      <title><![CDATA[${a.title}]]></title>
+      <link>${escapeXml(link)}</link>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
+      <description><![CDATA[${a.description}]]></description>
+      <pubDate>${publishedAt(a).toUTCString()}</pubDate>
+      <dc:creator><![CDATA[${EDITORIAL_AUTHOR.name}]]></dc:creator>
+      <category>${escapeXml(a.topic)}</category>
+      <media:content url="${escapeXml(img)}" medium="image" type="image/webp">
+        <media:title><![CDATA[${a.cover.alt}]]></media:title>
+      </media:content>
+      <content:encoded><![CDATA[<img src="${escapeXml(img)}" alt="${escapeXml(a.cover.alt)}" />${paragraphs}]]></content:encoded>
+    </item>`)
+  })
 
   blogPosts.forEach((post) => {
     // Canonical post URL — /blog/<slug> 308-redirects here, so link the feed straight at it.

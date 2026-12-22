@@ -8,7 +8,7 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import Script from "next/script"
 import { Toaster } from "@/components/ui/toaster"
-import { generateOrganizationSchema } from "@/lib/seo-utils"
+import { generateOrganizationSchema, generateWebsiteSchema } from "@/lib/seo-utils"
 import { ALL_TIME } from "@/lib/impact-stats"
 import SeoSchema from "@/components/seo-schema"
 import { Analytics } from "@vercel/analytics/next"
@@ -168,6 +168,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <AccessibilityWidget />
           <SeoSchema id="organization-schema" schema={generateOrganizationSchema()} />
+          <SeoSchema id="website-schema" schema={generateWebsiteSchema()} />
           <Suspense fallback={null}>
             <div className="flex min-h-screen flex-col">
               <Navbar />
