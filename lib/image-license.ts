@@ -31,7 +31,17 @@ const OWN_PREFIXES = [
 ]
 
 export function isOwnImage(src: string): boolean {
-  const path = src.startsWith(SITE_URL) ? src.slice(SITE_URL.length) : src
+  let path = src
+  if (!src.startsWith("/")) {
+    // Absolute URL: only our own host counts.
+    try {
+      const u = new URL(src)
+      if (u.host !== new URL(SITE_URL).host) return false
+      path = u.pathname
+    } catch {
+      return false
+    }
+  }
   return OWN_PREFIXES.some((p) => path.startsWith(p))
 }
 
