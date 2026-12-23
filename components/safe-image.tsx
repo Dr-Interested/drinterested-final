@@ -4,24 +4,31 @@ import { useState } from "react"
 import Image, { type ImageProps } from "next/image"
 
 /**
- * next/image wrapper that falls back to a known-good local image if the given src 404s or
- * otherwise fails to load — e.g. a cover_image/author image URL pointing at a deleted Supabase
- * Storage object. Prevents broken-image icons in place of "images aren't loading."
+ * next/image wrapper that never shows a broken image. If the optimized copy fails (for
+ * example the image optimizer refuses the request), it first loads the original file
+ * directly; if that fails too (e.g. a deleted Supabase Storage object), it shows a
+ * known-good local image.
  */
 export default function SafeImage({
   src,
   fallbackSrc = "/circle-logo.png",
   alt,
+  unoptimized,
   ...props
 }: ImageProps & { fallbackSrc?: string }) {
   const [imgSrc, setImgSrc] = useState(src)
+  const [direct, setDirect] = useState(false)
 
   return (
     <Image
       {...props}
       src={imgSrc || fallbackSrc}
       alt={alt}
-      onError={() => setImgSrc(fallbackSrc)}
+      unoptimized={unoptimized || direct}
+      onError={() => {
+        if (!direct && !unoptimized && imgSrc === src) setDirect(true)
+        else setImgSrc(fallbackSrc)
+      }}
     />
   )
 }

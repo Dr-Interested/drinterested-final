@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import Image from "next/image"
+import Image from "@/components/site/img"
 import Link from "next/link"
 import { Mail, Globe, Linkedin, Instagram, ArrowLeft } from "lucide-react"
 import { UnifiedMember } from "@/lib/members-data"

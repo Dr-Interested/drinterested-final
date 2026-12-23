@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import Image from "next/image"
+import Image from "@/components/site/img"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Card } from "@/components/ui/card"

@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image from "@/components/site/img"
 import { ExternalLink } from "lucide-react"
 import { Reveal } from "@/components/site/reveal"
 

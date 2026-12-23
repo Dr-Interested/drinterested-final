@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
+import Image from "@/components/site/img"
 import Link from "next/link"
 import { blogTopics, type BlogTopic } from "@/data/blog"
 import { Button } from "@/components/ui/button"

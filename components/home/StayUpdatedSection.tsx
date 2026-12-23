@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import Image from "@/components/site/img"
 import NewsletterForm from "@/components/newsletter-form"
 
 export default function StayUpdatedSection() {
