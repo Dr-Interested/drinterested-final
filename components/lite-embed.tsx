@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
+import Image from "@/components/site/img"
 import Link from "next/link"
 import { Play, ArrowUpRight } from "lucide-react"
 

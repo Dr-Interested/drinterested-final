@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
+import Image from "@/components/site/img"
 import { Instagram, Linkedin, ArrowUp } from "lucide-react"
 import NewsletterForm from "./newsletter-form"
 import DiscordIcon from "@/components/icons/discord-icon"

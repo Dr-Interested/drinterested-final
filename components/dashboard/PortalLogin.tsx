@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import Image from "next/image"
+import Image from "@/components/site/img"
 import { Eye, EyeOff, Loader2, X } from "lucide-react"
 import { supabase } from "@/lib/supabase-client"
 import { errorMessage } from "@/lib/errors"

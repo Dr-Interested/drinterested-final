@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import NextImage, { type ImageLoader, type ImageProps } from "next/image"
 
 /**
@@ -16,7 +17,20 @@ const mediaLoader: ImageLoader = ({ src, width }) => {
 }
 
 export default function Img(props: ImageProps) {
+  // If the optimizer refuses an image (plan limit, account issue, outage), load the
+  // original file directly instead of showing a broken image.
+  const [direct, setDirect] = useState(false)
   const isMedia = typeof props.src === "string" && props.src.startsWith("/media/") && props.src.endsWith(".webp")
-  // eslint-disable-next-line jsx-a11y/alt-text -- alt is passed through in props
-  return <NextImage {...props} loader={isMedia ? mediaLoader : props.loader} />
+  return (
+    // eslint-disable-next-line jsx-a11y/alt-text -- alt is passed through in props
+    <NextImage
+      {...props}
+      loader={isMedia ? mediaLoader : props.loader}
+      unoptimized={props.unoptimized || direct}
+      onError={(e) => {
+        if (!direct && !isMedia && !props.unoptimized) setDirect(true)
+        props.onError?.(e)
+      }}
+    />
+  )
 }
