@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import MedXConferenceClient from "./MedXConferenceClient"
 import { HERO_PHOTO, HIGHLIGHT_PHOTOS } from "./data"
+import { licensedImage } from "@/lib/image-license"
 
 const SITE_URL = "https://www.drinterested.org"
 
@@ -71,7 +72,7 @@ const eventJsonLd = {
       addressCountry: "CA",
     },
   },
-  image: [HERO_PHOTO, ...HIGHLIGHT_PHOTOS].map((p) => `${SITE_URL}${p.file}`),
+  image: [HERO_PHOTO, ...HIGHLIGHT_PHOTOS].map((p) => licensedImage(p.file)),
   organizer: {
     "@type": "Organization",
     name: "Dr. Interested",

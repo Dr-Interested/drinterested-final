@@ -46,7 +46,7 @@ export default function LatestContentSection({ featuredPosts, recentPost }: { fe
                     <Image
                       src={recentPost.coverImage || "/logo.png"}
                       alt={`Dr. Interested Blog: ${recentPost.title} from the Dr. Interested blog`}
-                      fill
+                      fill sizes="(max-width: 768px) 100vw, 560px"
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                       priority
                     />
@@ -78,7 +78,7 @@ export default function LatestContentSection({ featuredPosts, recentPost }: { fe
                           <Image
                             src={recentPost.author.image || "/logo.png"}
                             alt={`${recentPost.author.name} - Dr. Interested Team Member`}
-                            fill
+                            fill sizes="32px"
                             className="object-cover"
                           />
                         </div>

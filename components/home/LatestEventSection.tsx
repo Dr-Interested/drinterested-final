@@ -37,7 +37,7 @@ export default function LatestEventSection({ latestEvent }: { latestEvent: any }
                     <Image
                       src={latestEvent.image || "/logo.png"}
                       alt={`Dr. Interested Event: ${latestEvent.title} for youth`}
-                      fill
+                      fill sizes="(max-width: 768px) 100vw, 560px"
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                       priority
                     />

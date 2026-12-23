@@ -73,7 +73,7 @@ export default async function WebinarGalleryPage() {
                     <Image
                       src={webinar.image || "/placeholder.svg"}
                       alt={webinar.title}
-                      fill
+                      fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                       className="object-cover"
                     />
                   </div>

@@ -229,7 +229,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
           <div className="flex flex-col md:flex-row md:items-center gap-4 mb-8 pb-8 border-b border-[#405862]/20">
             <div className="flex items-center gap-3">
               <div className="relative h-12 w-12 rounded-full overflow-hidden flex-shrink-0 bg-[#f5f1eb]">
-                <SafeImage src={author.image} alt={resolvedAuthorName} fill className="object-cover" />
+                <SafeImage src={author.image} alt={resolvedAuthorName} fill sizes="48px" className="object-cover" />
               </div>
               <div>
                 <p className="font-semibold text-[#405862]">{resolvedAuthorName}</p>
@@ -264,7 +264,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
                 src={publication.cover_image}
                 fallbackSrc="/og-2026.jpg"
                 alt={publication.title}
-                fill
+                fill sizes="(max-width: 768px) 100vw, 768px"
                 className="object-cover"
                 priority
               />
@@ -289,7 +289,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
             <h3 className="text-xl font-bold text-[#405862] mb-4">About the Author</h3>
             <div className="flex gap-6">
               <div className="relative h-24 w-24 rounded-full overflow-hidden flex-shrink-0 bg-[#f5f1eb]">
-                <SafeImage src={author.image} alt={resolvedAuthorName} fill className="object-cover" />
+                <SafeImage src={author.image} alt={resolvedAuthorName} fill sizes="96px" className="object-cover" />
               </div>
               <div>
                 <p className="font-semibold text-[#405862] mb-2">{resolvedAuthorName}</p>

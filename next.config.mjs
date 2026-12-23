@@ -37,7 +37,15 @@ const nextConfig = {
   poweredByHeader: false,
 
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: serving AVIF as well made a second optimized copy of every image.
+    formats: ["image/webp"],
+    // Widths the layout actually uses. 1920 stays the top size so images are sharp on
+    // high density screens. Small sizes cover avatars, logos and icons.
+    deviceSizes: [640, 828, 1080, 1280, 1920],
+    imageSizes: [32, 48, 64, 96, 128, 256, 384],
+    // Uploaded images get a new file name on every upload and our own images never
+    // change at the same URL, so optimized copies can stay cached for 31 days.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",

@@ -140,7 +140,7 @@ export default function InternshipRecapClientPage() {
                     <Image
                       src={project.image || "/placeholder.svg?height=400&width=300"}
                       alt={project.title}
-                      fill
+                      fill sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-contain transition-transform group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">

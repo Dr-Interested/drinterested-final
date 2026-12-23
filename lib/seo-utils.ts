@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { ALL_TIME, HEALTHCARE_DEFINITION, IMPACT_REPORT_2025, IMPACT_REPORT_2026, LEGAL_STATUS, ORG_ONE_LINER, TAGLINE, YEAR_2026 } from "@/lib/impact-stats"
 import { WIKIDATA } from "@/data/media-features"
+import { licensedImage } from "@/lib/image-license"
 
 export interface SEOConfig {
   title: string
@@ -108,7 +109,7 @@ export function generateOrganizationSchema() {
     description: `${ORG_ONE_LINER} Across 2025 and 2026 we have impacted ${ALL_TIME.youthImpacted} youth in ${ALL_TIME.countries} countries and territories, with ${ALL_TIME.members} members and ${ALL_TIME.executives} executives. ${LEGAL_STATUS.short}`,
     url: "https://www.drinterested.org",
     logo: "https://www.drinterested.org/android-chrome-512x512.png",
-    image: "https://www.drinterested.org/og-2026.jpg",
+    image: licensedImage("/og-2026.jpg", "Dr. Interested: helping every young person find their spark in healthcare"),
     foundingDate: "2024",
     founder: {
       "@type": "Person",

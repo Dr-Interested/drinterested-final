@@ -64,7 +64,7 @@ export default function ImageUploadField({
       <div className="flex items-start gap-3">
         <div className="relative h-16 w-16 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 flex-shrink-0">
           {value ? (
-            <SafeImage src={value} alt="" fill className="object-cover" />
+            <SafeImage src={value} alt="" fill sizes="64px" className="object-cover" />
           ) : (
             <div className="h-full w-full flex items-center justify-center text-gray-300">
               <Upload className="w-5 h-5" />

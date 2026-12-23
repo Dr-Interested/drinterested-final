@@ -103,7 +103,7 @@ export default function BlogTopicClientPage({ slug, initialPosts }: BlogTopicCli
                     <Image
                       src={post.coverImage || "/placeholder.svg"}
                       alt={post.title}
-                      fill
+                      fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
@@ -129,7 +129,7 @@ export default function BlogTopicClientPage({ slug, initialPosts }: BlogTopicCli
                             <Image
                               src={post.author.image || "/placeholder.svg"}
                               alt={post.author.name}
-                              fill
+                              fill sizes="32px"
                               className="object-cover"
                             />
                           </div>
@@ -175,7 +175,7 @@ export default function BlogTopicClientPage({ slug, initialPosts }: BlogTopicCli
                     <Image
                       src={otherTopic.image || "/placeholder.svg"}
                       alt={otherTopic.name}
-                      fill
+                      fill sizes="(max-width: 768px) 100vw, 400px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-[#405862]/40 flex items-center justify-center">

@@ -175,7 +175,7 @@ export default function MedXConferenceClient() {
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="relative w-12 h-12 md:w-16 md:h-16 flex-shrink-0">
-                    <Image src="/medx.png" alt="Dr. Interested MedExplore Logo" fill className="object-contain" priority />
+                    <Image src="/medx.png" alt="Dr. Interested MedExplore Logo" fill sizes="64px" className="object-contain" priority />
                   </div>
                   <div>
                     <h2 className="text-teal-deep font-extrabold tracking-wider uppercase text-sm md:text-base">
@@ -383,7 +383,7 @@ export default function MedXConferenceClient() {
             <div className="bg-[#f5f1eb]/50 dark:bg-[#11161d] p-5 rounded-2xl border border-[#405862]/10 shadow-xs flex flex-col items-center justify-between gap-3 min-h-[120px]">
               <span className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">Presented By</span>
               <div className="relative w-full h-10 flex-shrink-0">
-                <Image src="/medx/dr-interested-logo.png" alt="Dr. Interested" fill className="object-contain" />
+                <Image src="/medx/dr-interested-logo.png" alt="Dr. Interested" fill sizes="(max-width: 768px) 45vw, 240px" className="object-contain" />
               </div>
               <span className="font-semibold text-xs text-[#405862] dark:text-white">Dr. Interested</span>
             </div>
@@ -391,7 +391,7 @@ export default function MedXConferenceClient() {
             <div className="bg-[#f5f1eb]/50 dark:bg-[#11161d] p-5 rounded-2xl border border-[#405862]/10 shadow-xs flex flex-col items-center justify-between gap-3 min-h-[120px]">
               <span className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">Sponsored By</span>
               <div className="relative w-full h-12 flex-shrink-0">
-                <Image src="/taking-it-global-logo.png" alt="TakingITGlobal" fill className="object-contain" />
+                <Image src="/taking-it-global-logo.png" alt="TakingITGlobal" fill sizes="(max-width: 768px) 45vw, 240px" className="object-contain" />
               </div>
               <span className="font-semibold text-xs text-[#405862] dark:text-white">TakingITGlobal</span>
             </div>
@@ -399,7 +399,7 @@ export default function MedXConferenceClient() {
             <div className="bg-[#f5f1eb]/50 dark:bg-[#11161d] p-5 rounded-2xl border border-[#405862]/10 shadow-xs flex flex-col items-center justify-between gap-3 min-h-[120px]">
               <span className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">Sponsored By</span>
               <div className="relative w-full h-12 flex-shrink-0">
-                <Image src="/sprout-fellowship-logo.png" alt="Sprout Fellowship" fill className="object-contain" />
+                <Image src="/sprout-fellowship-logo.png" alt="Sprout Fellowship" fill sizes="(max-width: 768px) 45vw, 240px" className="object-contain" />
               </div>
               <span className="font-semibold text-xs text-[#405862] dark:text-white">Sprout Fellowship</span>
             </div>
@@ -410,7 +410,7 @@ export default function MedXConferenceClient() {
                 <Image
                   src="/medx/canada-service-corps-logo.png"
                   alt="Canada Service Corps"
-                  fill
+                  fill sizes="(max-width: 768px) 45vw, 240px"
                   className="object-contain"
                 />
               </div>

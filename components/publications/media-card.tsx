@@ -35,7 +35,7 @@ export default function MediaCard({ item, index, href }: { item: MediaItem; inde
           src={item.thumbnailPath}
           fallbackSrc="/og-2026.jpg"
           alt={item.title}
-          fill
+          fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
           className="object-cover group-hover:scale-105 transition-transform duration-300"
           priority={index < 6}
         />

@@ -6,11 +6,11 @@ import PageBreadcrumb from "@/components/page-breadcrumb"
 import SeoSchema from "@/components/seo-schema"
 import NewsletterForm from "@/components/newsletter-form"
 import ScrollToTop from "@/components/scroll-to-top"
+import { licensedImage } from "@/lib/image-license"
 import GoogleNewsRrm from "@/components/google-news-rrm"
 import {
   EDITORIAL_AUTHOR,
   SITE,
-  absoluteImage,
   articleUrl,
   displayDate,
   isScheduledSlug,
@@ -52,7 +52,7 @@ export default function ArticleView({ article }: { article: Article }) {
         "@id": `${url}#article`,
         headline: article.title,
         description: article.description,
-        image: [absoluteImage(article.cover.src)],
+        image: [licensedImage(article.cover.src, article.cover.alt)],
         datePublished: iso,
         dateModified: iso,
         inLanguage: "en-CA",
