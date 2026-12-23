@@ -149,7 +149,7 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost,
                   <Image
                     src={post.author.image || "/placeholder.svg"}
                     alt={post.author.name}
-                    fill
+                    fill sizes="48px"
                     className="object-cover"
                   />
                 </div>
@@ -223,7 +223,7 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost,
 
       {/* Featured Image */}
       <div className="relative h-[300px] md:h-[400px] lg:h-[500px] w-full">
-        <Image src={post.coverImage || "/placeholder.svg"} alt={post.title} fill className="object-cover" priority />
+        <Image src={post.coverImage || "/placeholder.svg"} alt={post.title} fill sizes="100vw" className="object-cover" priority />
       </div>
 
       {/* Add this before the content section */}
@@ -364,7 +364,7 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost,
                   <Image
                     src={post.author.image || "/placeholder.svg"}
                     alt={post.author.name}
-                    fill
+                    fill sizes="64px"
                     className="object-cover"
                   />
                 </div>
@@ -502,7 +502,7 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost,
                     <Image
                       src={relatedPost.coverImage || "/placeholder.svg"}
                       alt={relatedPost.title}
-                      fill
+                      fill sizes="(max-width: 768px) 100vw, 400px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>

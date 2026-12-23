@@ -214,6 +214,9 @@ export default function Footer() {
             <Link href="/editorial-standards" className="text-white/70 hover:text-[#4ecdc4] transition-colors">
               Editorial Standards
             </Link>
+            <Link href="/image-licensing" className="text-white/70 hover:text-[#4ecdc4] transition-colors">
+              Image Licensing
+            </Link>
             <Link href="/safeguarding-policy" className="text-white/70 hover:text-[#4ecdc4] transition-colors">
               Safeguarding Policy
             </Link>

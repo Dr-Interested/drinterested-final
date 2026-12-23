@@ -204,7 +204,7 @@ export default function BlogClientPage({ initialBlogs }: { initialBlogs: BlogPos
                     <Image
                       src={post.coverImage || "/placeholder.svg"}
                       alt={post.title}
-                      fill
+                      fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                       priority={index < 6} // Prioritize loading for first 6 posts
                     />
@@ -233,7 +233,7 @@ export default function BlogClientPage({ initialBlogs }: { initialBlogs: BlogPos
                             <Image
                               src={post.author.image || "/placeholder.svg"}
                               alt={post.author.name}
-                              fill
+                              fill sizes="32px"
                               className="object-cover"
                             />
                           </div>
@@ -277,7 +277,7 @@ export default function BlogClientPage({ initialBlogs }: { initialBlogs: BlogPos
                     <Image
                       src={post.coverImage || "/placeholder.svg"}
                       alt={post.title}
-                      fill
+                      fill sizes="(max-width: 768px) 100vw, 300px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                       priority
                     />

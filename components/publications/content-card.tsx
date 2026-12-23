@@ -33,7 +33,7 @@ export default function ContentCard({ post, index }: { post: Publication; index:
           src={post.coverImage || "/og-2026.jpg"}
           fallbackSrc="/og-2026.jpg"
           alt={post.title}
-          fill
+          fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
           className="object-cover group-hover:scale-105 transition-transform duration-300"
           priority={index < 6}
         />
@@ -64,7 +64,7 @@ export default function ContentCard({ post, index }: { post: Publication; index:
           <div className="flex items-center justify-between pt-4 border-t border-[#405862]/10">
             <div className="flex items-center">
               <div className="relative h-8 w-8 rounded-full overflow-hidden mr-2 bg-[#f5f1eb] flex-shrink-0">
-                <SafeImage src={post.author.image || "/circle-logo.png"} alt={post.author.name} fill className="object-cover" />
+                <SafeImage src={post.author.image || "/circle-logo.png"} alt={post.author.name} fill sizes="32px" className="object-cover" />
               </div>
               <div>
                 <span className="text-xs font-medium text-[#405862] block">{post.author.name}</span>

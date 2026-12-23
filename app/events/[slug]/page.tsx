@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { licensedImage } from "@/lib/image-license"
 import Image from "@/components/site/img"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -55,7 +56,7 @@ export default async function RecapPage({ params }: { params: Promise<{ slug: st
           location: online
             ? { "@type": "VirtualLocation", url: `${BASE}/events/${r.slug}` }
             : { "@type": "Place", name: r.location, address: r.location },
-          image: [`${BASE}${r.cover.src}`],
+          image: [licensedImage(r.cover.src, r.cover.alt), ...r.gallery.map((ph) => licensedImage(ph.src, ph.alt))],
           organizer: { "@type": "Organization", name: "Dr. Interested", url: BASE },
         }}
       />

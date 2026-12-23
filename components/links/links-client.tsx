@@ -155,7 +155,7 @@ export default function LinksPageClient() {
             <Image
               src="/logo.png"
               alt="Dr. Interested Logo"
-              fill
+              fill sizes="96px"
               className="object-contain rounded-full border-2 border-[#4ecdc4] p-1"
               priority
             />

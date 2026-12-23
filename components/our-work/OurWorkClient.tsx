@@ -457,7 +457,7 @@ export default function OurWorkPage() {
               </p>
             </div>
             <div className="relative h-[200px] md:h-[240px] rounded-xl overflow-hidden shadow-md">
-              <Image src="/chessdrint.png" alt="Simmon Chang Chess (Against Cancer) Club" fill className="object-cover" />
+              <Image src="/chessdrint.png" alt="Simmon Chang Chess (Against Cancer) Club" fill sizes="(max-width: 768px) 100vw, 420px" className="object-cover" />
             </div>
           </motion.div>
         </div>
