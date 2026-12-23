@@ -13,7 +13,7 @@ import { resolvePublicationAuthor } from "@/lib/author-backfill"
 import { normalizeMarkdown } from "@/lib/markdown-utils"
 import { notFound } from "next/navigation"
 import ArticleView from "@/components/publications/article-view"
-import GoogleNewsRrm, { RRM_PRODUCT_ID } from "@/components/google-news-rrm"
+import GoogleNewsRrm from "@/components/google-news-rrm"
 import { EDITORIAL_AUTHOR, absoluteImage, getLiveArticle, isScheduledSlug, publishedAt } from "@/lib/articles"
 
 // Re-render at most every 5 minutes, so a scheduled article appears soon after 9:00 ET on its date.
@@ -156,7 +156,6 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
     articleSection: publication.topic,
     url: postUrl,
     isAccessibleForFree: true,
-    isPartOf: { "@type": ["CreativeWork", "Product"], name: "Dr. Interested", productID: RRM_PRODUCT_ID },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": postUrl,

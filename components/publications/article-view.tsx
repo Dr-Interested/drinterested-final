@@ -6,7 +6,7 @@ import PageBreadcrumb from "@/components/page-breadcrumb"
 import SeoSchema from "@/components/seo-schema"
 import NewsletterForm from "@/components/newsletter-form"
 import ScrollToTop from "@/components/scroll-to-top"
-import GoogleNewsRrm, { RRM_PRODUCT_ID } from "@/components/google-news-rrm"
+import GoogleNewsRrm from "@/components/google-news-rrm"
 import {
   EDITORIAL_AUTHOR,
   SITE,
@@ -60,7 +60,6 @@ export default function ArticleView({ article }: { article: Article }) {
         keywords: article.keywords.join(", "),
         wordCount: wordCount(article),
         isAccessibleForFree: true,
-        isPartOf: { "@type": ["CreativeWork", "Product"], name: "Dr. Interested", productID: RRM_PRODUCT_ID },
         url,
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         author: {
